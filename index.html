@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#151c38" />
+  <meta name="description" content="LingoQuest: practice beginner Spanish with flashcards, quizzes and matching games." />
+  <title>LingoQuest | Learn Spanish by Playing</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span><span>Lingo<span class="accent">Quest</span></span></a>
+      <p class="side-label">LEARN</p>
+      <nav class="nav" id="desktopNav">
+        <button type="button" class="nav-button active" data-page="home"><span>⌂</span> Dashboard</button>
+        <button type="button" class="nav-button" data-page="lessons"><span>▣</span> Lessons</button>
+        <button type="button" class="nav-button" data-page="quiz"><span>◈</span> Quiz time</button>
+        <button type="button" class="nav-button" data-page="match"><span>❖</span> Word match</button>
+        <button type="button" class="nav-button" data-page="rewards"><span>★</span> Rewards</button>
+      </nav>
+      <div class="side-tip"><span>💡</span><strong>Small steps, big progress.</strong><p>Practice a little every day!</p></div>
+      <div class="side-footer">Free beginner learning demo · English → Spanish</div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <header class="topbar"><span class="eyebrow">YOUR LANGUAGE JOURNEY</span><div class="top-stats"><span title="Experience points">⚡ <strong id="headerXp">0</strong> XP</span><span title="Lessons completed">✓ <strong id="headerLessons">0</strong> lessons</span></div></header>
+      <section id="page-home" class="page active" aria-labelledby="welcomeTitle">
+        <div class="hero"><div><div class="hero-label">🇪🇸 SPANISH FOR BEGINNERS</div><h1 id="welcomeTitle">Your next word<br />starts <em>here.</em></h1><p>Learn useful Spanish through bite-sized lessons, fun quizzes, and vocabulary games.</p><button class="primary-button" data-go="lessons">Start learning <span aria-hidden="true">→</span></button></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one">¡Hola!</div><div class="orb orb-two">✦</div><div class="orb orb-three">¡Vamos!</div></div></div>
+        <div class="section-title"><h2>Your progress</h2><span>Saved automatically on this device</span></div>
+        <div class="metrics"><div class="metric"><span>⚡ TOTAL XP</span><strong id="homeXp">0</strong><small>Keep practicing to earn more</small></div><div class="metric"><span>✓ LESSONS COMPLETED</span><strong id="homeLessons">0 <small>/ 3</small></strong><small>Three starter topics</small></div><div class="metric"><span>★ BADGES EARNED</span><strong id="homeBadges">0</strong><small>Achievements you unlock</small></div></div>
+        <div class="section-title"><h2>Choose your adventure</h2></div>
+        <div class="activity-grid"><button class="activity card-purple" data-go="lessons"><span class="activity-icon">📚</span><strong>Learn new words</strong><small>Listen, repeat, and discover</small><span class="activity-arrow">↗</span></button><button class="activity card-mint" data-go="quiz"><span class="activity-icon">🧠</span><strong>Test your knowledge</strong><small>Quick multiple-choice quizzes</small><span class="activity-arrow">↗</span></button><button class="activity card-peach" data-go="match"><span class="activity-icon">🎮</span><strong>Play word match</strong><small>Pair Spanish with English</small><span class="activity-arrow">↗</span></button></div>
+      </section>
+      <section id="page-lessons" class="page" aria-labelledby="lessonsTitle"><div class="page-heading"><span class="eyebrow">STEP 01 · DISCOVER</span><h1 id="lessonsTitle">Learn new words</h1><p>Pick a topic, listen to each Spanish word, and mark the lesson complete.</p></div><div class="lesson-topics" id="lessonTopics"></div><div id="lessonArea" class="lesson-area" aria-live="polite"></div></section>
+      <section id="page-quiz" class="page" aria-labelledby="quizTitle"><div class="page-heading"><span class="eyebrow">STEP 02 · PRACTICE</span><h1 id="quizTitle">Quiz time!</h1><p>Choose the English meaning of each Spanish phrase. Earn 10 XP per correct answer.</p></div><div class="play-panel" id="quizArea" aria-live="polite"></div></section>
+      <section id="page-match" class="page" aria-labelledby="matchTitle"><div class="page-heading"><span class="eyebrow">STEP 03 · PLAY</span><h1 id="matchTitle">Word match</h1><p>Match five Spanish words with their English translations. Complete a round to earn 30 XP.</p></div><div class="play-panel" id="matchArea" aria-live="polite"></div></section>
+      <section id="page-rewards" class="page" aria-labelledby="rewardsTitle"><div class="page-heading"><span class="eyebrow">YOUR ACHIEVEMENTS</span><h1 id="rewardsTitle">Rewards cabinet</h1><p>Your hard work deserves a little celebration.</p></div><div class="rewards-summary"><div><span>YOUR EXPERIENCE</span><strong id="rewardsXp">0 XP</strong></div><span class="star-large">🏆</span></div><div class="badge-grid" id="badgeGrid"></div><button class="text-button reset-button" id="resetProgress">Reset all saved progress</button></section>
+      <footer class="app-footer">LingoQuest · Educational prototype · Pronunciation uses your browser's speech engine</footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><button data-page="home">⌂<span>Home</span></button><button data-page="lessons">▣<span>Learn</span></button><button data-page="quiz">◈<span>Quiz</span></button><button data-page="match">❖<span>Match</span></button><button data-page="rewards">★<span>Rewards</span></button></nav>
+  <div id="toast" role="status" aria-live="polite" class="toast"></div>
+</body>
+</html>
